@@ -1,0 +1,777 @@
+<!DOCTYPE html> 
+<html lang="pt-br"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#050505">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Barões das Bebidas | Distribuição Premium</title> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+ 
+    <style> 
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f1d592;
+            --dark-bg: #050505;
+            --card-bg: #0f0f0f;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(212, 175, 55, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background: var(--dark-bg); 
+            color: var(--text-main); 
+            margin: 0; 
+            padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        } 
+        
+        /* Header Minimalista de Luxo */
+        header {
+            background: linear-gradient(to bottom, #111111, var(--dark-bg));
+            padding: 80px 20px 50px;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .brand {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            color: var(--gold);
+            margin: 0;
+            letter-spacing: clamp(6px, 2vw, 12px);
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tagline {
+            color: var(--text-dim);
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            margin-top: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .exclusive-tag {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 8px 24px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 25px;
+            letter-spacing: 2px;
+            backdrop-filter: blur(5px);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 15px 120px;
+        }
+
+        /* Barra de Busca Inteligente */
+        .search-wrapper {
+            max-width: 600px;
+            margin: -30px auto 40px;
+            position: relative;
+            z-index: 10;
+            padding: 0 10px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: #111;
+            border: 1px solid var(--glass-border);
+            padding: 16px 20px 16px 50px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: #151515;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        /* Categorias Elegantes */
+        .nav-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            overflow-x: auto;
+            padding: 10px 5px 20px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .nav-filters::-webkit-scrollbar { display: none; }
+
+        .filter-btn {
+            background: var(--card-bg);
+            color: var(--text-dim);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Badge Estilizado */
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: #000;
+            font-size: 0.6rem;
+            font-weight: 900;
+            padding: 5px 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px; 
+            animation: fadeInUp 0.8s ease-out;
+        } 
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Cards com Elegância */
+        .product-card { 
+            background: var(--card-bg); 
+            padding: 25px; 
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-radius: 16px;
+        } 
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+            background: #121212;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 220px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.01);
+        }
+
+        .product-card img { 
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; 
+            transition: 0.5s ease;
+        } 
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            letter-spacing: 0.5px;
+            height: 2.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.3;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .meta-chip {
+            font-size: 0.62rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.06);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-weight: 600;
+        }
+
+        .product-desc {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            line-height: 1.4;
+            text-align: center;
+            margin-bottom: 20px;
+            min-height: 3.2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .price-tag {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(212, 175, 55, 0.03);
+            border-radius: 12px;
+        }
+
+        .price-value {
+            color: var(--gold);
+            font-size: 1.6rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .price-label {
+            font-size: 0.6rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Controles de Quantidade Refinados */
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            background: #000;
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 4px;
+            border-radius: 10px;
+        }
+
+        .qty-btn {
+            background: transparent;
+            color: #fff;
+            border: none;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .qty-btn:hover { 
+            background: rgba(255,255,255,0.05);
+            color: var(--gold); 
+        }
+        
+        .qty-val {
+            background: transparent;
+            border: none;
+            color: #fff;
+            width: 40px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        .add-to-cart-btn { 
+            background: var(--gold); 
+            border: none; 
+            padding: 16px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: 800;
+            color: #000;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            border-radius: 10px;
+        } 
+
+        .add-to-cart-btn:hover {
+            background: #fff;
+            transform: scale(1.02);
+        }
+
+        .add-to-cart-btn:active {
+            transform: scale(0.98);
+        }
+        
+        /* Botão de Finalizar Flutuante de Luxo */
+        .cart-bar { 
+            position: fixed; 
+            bottom: 30px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 500px;
+            background: #fff; 
+            color: #000; 
+            padding: 16px 25px; 
+            border-radius: 16px;
+            cursor: pointer; 
+            font-weight: 800;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            opacity: 0;
+            visibility: hidden;
+        } 
+
+        .cart-bar.visible {
+            opacity: 1;
+            visibility: visible;
+            bottom: 30px;
+        }
+
+        .cart-bar:hover {
+            background: var(--gold-light);
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        .cart-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 1px solid rgba(0,0,0,0.1);
+            padding-left: 15px;
+        }
+
+        .cart-total-value {
+            font-size: 1.1rem;
+            color: #000;
+        }
+
+        /* Toast de Confirmação */
+        .confirm-toast {
+            position: fixed; top: 20px; left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #1a1a1a; color: var(--gold); 
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 2000; font-weight: 700; transition: 0.5s;
+            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .confirm-toast.active {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .brand { font-size: 2.2rem; }
+            .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .product-card { padding: 15px; border-radius: 12px; }
+            .img-container { height: 160px; margin-bottom: 12px; }
+            .product-name { font-size: 0.95rem; height: 2.4rem; }
+            .product-desc { font-size: 0.7rem; min-height: 2.8rem; margin-bottom: 12px; }
+            .price-tag { padding: 10px; margin-bottom: 12px; }
+            .price-value { font-size: 1.3rem; }
+            .qty-btn { width: 36px; height: 36px; }
+            .add-to-cart-btn { padding: 12px; font-size: 0.75rem; }
+            .cart-bar { width: 92%; padding: 14px 20px; border-radius: 12px; }
+        }
+
+        @media (max-width: 380px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style> 
+</head> 
+ 
+<body> 
+ 
+    <header>
+        <div class="brand">Barões</div>
+        <div class="tagline">Distribuição de Bebidas Atacado</div>
+        <div class="exclusive-tag">TABELA EXCLUSIVA PARA REVENDA</div>
+    </header>
+
+    <div class="container">
+        <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="searchBox" placeholder="Buscar por Whisky, Vodka, Gin..." onkeyup="handleSearch()">
+        </div>
+
+        <div class="nav-filters">
+            <button class="filter-btn active" onclick="applyFilter('todos', this)">Todos</button>
+            <button class="filter-btn" onclick="applyFilter('Whisky', this)">Whiskies</button>
+            <button class="filter-btn" onclick="applyFilter('Gin', this)">Gins</button>
+            <button class="filter-btn" onclick="applyFilter('Vodka', this)">Vodkas</button>
+            <button class="filter-btn" onclick="applyFilter('Cachaça', this)">Cachaças</button>
+            <button class="filter-btn" onclick="applyFilter('Outros', this)">Especiais</button>
+            <button class="filter-btn" onclick="applyFilter('Mixers', this)">Mixers & Energéticos</button>
+        </div>
+
+        <div class="grid" id="productGrid"></div> 
+    </div>
+ 
+    <div class="cart-bar" id="cartBar" onclick="finalizarPedido()"> 
+        <i class="fas fa-shopping-bag"></i> 
+        <span>Finalizar Pedido</span>
+        <div class="cart-info">
+            <span id="itemsCount">0 ITENS</span>
+            <span class="cart-total-value" id="totalValue">R$ 0,00</span>
+        </div>
+    </div> 
+
+    <div id="toast" class="confirm-toast"></div>
+
+    <button id="backToTop" class="back-to-top" onclick="window.scrollTo(0,0)">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <style>
+        .back-to-top {
+            position: fixed;
+            bottom: 110px;
+            right: 20px;
+            background: var(--gold);
+            color: #000;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+
+    <script>
+        // Scroll listener para o botão voltar ao topo
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+        const WA_NUMBER = "5511968126072"; 
+        
+        const CATALOG_DATA = [ 
+            {nome:"Absolut Elyx 750ml", preco:94.10, imagem:"bebidas imagens/absolut_elyx.jpg", cat:"Vodka", desc:"Vodka ultra-premium destilada em alambique de cobre de 1921. Textura sedosa e pureza incomparável.", teor:"42.3%", origem:"Suécia", badge:"Premium"},
+            {nome:"Absolut Regular 1L", preco:45.63, imagem:"bebidas imagens/VodkaAbsolut1l1.webp", cat:"Vodka", desc:"A vodka sueca mais icônica do mundo. Elaborada exclusivamente com ingredientes naturais, sem açúcar adicionado.", teor:"40%", origem:"Suécia"},
+            {nome:"Aperol 750ml", preco:33.95, imagem:"bebidas imagens/Aperol 750ml.jpg", cat:"Outros", desc:"O coração do Aperol Spritz. Infusão de laranjas doces, amargas e ervas selecionadas.", teor:"11%", origem:"Itália", badge:"Trend"},
+            {nome:"Ballantines Finest 1L", preco:47.09, imagem:"bebidas imagens/Ballantines Finest 1L.jpg", cat:"Whisky", desc:"Blend escocês equilibrado com notas de chocolate, maçã vermelha e baunilha. Final floral e refrescante.", teor:"40%", origem:"Escócia"},
+            {nome:"Beefeater London Dry 750ml", preco:60.23, imagem:"bebidas imagens/beefeater.jpg", cat:"Gin", desc:"O Gin mais premiado do mundo. Destilado em Londres com 9 botânicos selecionados à mão.", teor:"47%", origem:"Inglaterra"},
+            {nome:"Belvedere Pure 700ml", preco:105.78, imagem:"bebidas imagens/Belvedere Pure 700ml.webp", cat:"Vodka", desc:"Primeira vodka de luxo do mundo. Criada a partir de centeio polonês e água purificada por poços artesianos.", teor:"40%", origem:"Polônia", badge:"Luxury"},
+            {nome:"Black Label 1L", preco:108.70, imagem:"bebidas imagens/black_label_1l.jpg", cat:"Whisky", desc:"Um ícone do luxo escocês. Blend de whiskies 12 anos com profundidade defumada e notas de frutas escuras.", teor:"40%", origem:"Escócia", badge:"Best Seller"},
+            {nome:"Blue Label 750ml", preco:616.85, imagem:"bebidas imagens/Blue Label 750ml.jpg", cat:"Whisky", desc:"A obra-prima da Johnnie Walker. Apenas 1 em cada 10.000 barris possui a qualidade para compor este blend raro.", teor:"40%", origem:"Escócia", badge:"Ultra-Premium"},
+            {nome:"Bombay Sapphire 750ml", preco:65.63, imagem:"bebidas imagens/Bombay Sapphire 750ml.webp", cat:"Gin", desc:"Destilado através de infusão a vapor de 10 botânicos exóticos. Sabor brilhante, complexo e equilibrado.", teor:"47%", origem:"Inglaterra"},
+            {nome:"Buchanan's 12 Anos 1L", preco:94.10, imagem:"bebidas imagens/buchanans.jpg", cat:"Whisky", desc:"Whisky de perfil suave e frutado. Criado para ser compartilhado em momentos de celebração.", teor:"40%", origem:"Escócia"},
+            {nome:"Cachaça 51 1L", preco:10.88, imagem:"bebidas imagens/51.webp", cat:"Cachaça", desc:"A cachaça mais vendida do Brasil. Essencial para a autêntica caipirinha brasileira.", teor:"39%", origem:"Brasil"},
+            {nome:"Campari 900ml", preco:33.95, imagem:"bebidas imagens/campari.jpg", cat:"Outros", desc:"Aperitivo vermelho vibrante. Receita secreta inalterada desde 1860, base de drinks clássicos como o Negroni.", teor:"28.5%", origem:"Itália"},
+            {nome:"Chivas Regal 12 Anos 1L", preco:91.18, imagem:"bebidas imagens/chivas_12.jpg", cat:"Whisky", desc:"Um clássico generoso. Blend refinado de maltes e grãos com notas de mel, baunilha e maçã madura.", teor:"40%", origem:"Escócia"},
+            {nome:"Ciroc Regular 750ml", preco:96.73, imagem:"bebidas imagens/ciroc.jpg", cat:"Vodka", desc:"Diferente das vodkas comuns, a Cîroc é destilada a partir de uvas francesas finas para um sabor fresco e cítrico.", teor:"40%", origem:"França"},
+            {nome:"Gold Label 750ml", preco:144.91, imagem:"bebidas imagens/gold_label.jpg", cat:"Whisky", desc:"Celebrado por sua textura cremosa e notas de mel. Um blend luxuoso para celebrações especiais.", teor:"40%", origem:"Escócia"},
+            {nome:"Gordon's London Dry 750ml", preco:40.08, imagem:"bebidas imagens/gordons.jpg", cat:"Gin", desc:"O Gin preferido do mundo desde 1769. Receita clássica com alto teor de zimbro e frescor inconfundível.", teor:"37.5%", origem:"Inglaterra"},
+            {nome:"Grey Goose 750ml", preco:101.11, imagem:"bebidas imagens/grey_goose.jpg", cat:"Vodka", desc:"A melhor vodka do mundo. Produzida em Cognac com trigo de inverno da Picardia e água de nascente de Gensac-la-Pallue.", teor:"40%", origem:"França", badge:"World Class"},
+            {nome:"Jack Daniel's 1L", preco:72.20, imagem:"bebidas imagens/jack_daniels.jpg", cat:"Whisky", desc:"Suavizado gota a gota através de carvão de maple. O autêntico Tennessee Whiskey americano.", teor:"40%", origem:"EUA", badge:"Iconic"},
+            {nome:"Jack Daniel's Apple 1L", preco:72.20, imagem:"bebidas imagens/jack_apple.jpg", cat:"Whisky", desc:"O clássico Jack Daniel's com a refrescância da maçã verde. Leve, crocante e surpreendente.", teor:"35%", origem:"EUA"},
+            {nome:"Jack Daniel's Fire 1L", preco:72.20, imagem:"bebidas imagens/jack_fire.jpg", cat:"Whisky", desc:"Uma mistura ousada de licor de canela picante com o tradicional Jack Daniel's Old No. 7.", teor:"35%", origem:"EUA"},
+            {nome:"Jack Daniel's Honey 1L", preco:72.20, imagem:"bebidas imagens/jack_honey.jpg", cat:"Whisky", desc:"Um blend de mel real com o clássico Jack Daniel's. Sabor naturalmente doce e final suave.", teor:"35%", origem:"EUA"},
+            {nome:"Jagermeister 700ml", preco:57.60, imagem:"bebidas imagens/jagermeister.jpg", cat:"Outros", desc:"Licor alemão composto por 56 ervas, flores, raízes e frutas. Consumir preferencialmente em shots congelados.", teor:"35%", origem:"Alemanha"},
+            {nome:"Jameson 1L", preco:57.31, imagem:"bebidas imagens/jameson.jpg", cat:"Whisky", desc:"Whisky irlandês triplamente destilado para uma suavidade incomparável. Notas de especiarias, nozes e baunilha.", teor:"40%", origem:"Irlanda"},
+            {nome:"Licor 43 700ml", preco:82.13, imagem:"bebidas imagens/licor_43.jpg", cat:"Outros", desc:"O licor espanhol mais famoso do mundo. Elaborado with 43 ingredientes secretos, com notas cítricas e de baunilha.", teor:"31%", origem:"Espanha"},
+            {nome:"Malibu 750ml", preco:36.43, imagem:"bebidas imagens/Malibu 750ml.jpg", cat:"Outros", desc:"O licor de coco mais vendido do mundo. Perfeito para drinks tropicais e momentos de descontração.", teor:"21%", origem:"Barbados"},
+            {nome:"Old Parr 12 Anos 1L", preco:94.10, imagem:"bebidas imagens/old_parr.jpg", cat:"Whisky", desc:"Whisky envelhecido por 12 anos em barris selecionados. Sabor rico, encorpado e com um toque defumado.", teor:"40%", origem:"Escócia"},
+            {nome:"Pitú 1L", preco:9.64, imagem:"bebidas imagens/pitu.jpg", cat:"Cachaça", desc:"A cachaça do 'camarão'. Tradicional aguardente de cana do Nordeste brasileiro, ideal para coquetéis.", teor:"40%", origem:"Brasil"},
+            {nome:"Red Label 1L", preco:57.31, imagem:"bebidas imagens/red_label.jpg", cat:"Whisky", desc:"O whisky escocês mais vendido no mundo. Vibrante, versátil e perfeito para drinks.", teor:"40%", origem:"Escócia"},
+            {nome:"Smirnoff 998ml", preco:19.64, imagem:"bebidas imagens/6101-vodka-smirnoff-998ml.jpg", cat:"Vodka", desc:"Vodka premium destilada 3 vezes e filtrada 10 vezes em carvão ativado. Pureza garantida.", teor:"37.5%", origem:"Brasil"},
+            {nome:"Tanqueray London Dry 750ml", preco:63.44, imagem:"bebidas imagens/tanqueray.jpg", cat:"Gin", desc:"O gin da garrafa verde. Receita impecável com 4 botânicos equilibrados para o G&T perfeito.", teor:"47.3%", origem:"Inglaterra"},
+            {nome:"Tanqueray Sevilla 700ml", preco:71.91, imagem:"bebidas imagens/tanqueray_sevilla.jpg", cat:"Gin", desc:"Inspirado nas laranjas de Sevilha. Sabor agridoce e cítrico com botânicos do London Dry.", teor:"41.3%", origem:"Inglaterra"},
+            {nome:"Tequila Jose Cuervo Gold 750ml", preco:61.98, imagem:"bebidas imagens/jose_cuervo_ouro.jpg", cat:"Outros", desc:"Tequila 'Joven' resultante da mistura de Tequila Reposado e Blanco. Notas de agave e carvalho.", teor:"38%", origem:"México"},
+            {nome:"Tequila Jose Cuervo Silver 750ml", preco:61.98, imagem:"bebidas imagens/jose_cuervo_prata.jpg", cat:"Outros", desc:"Tequila cristalina e refrescante. Ideal for shots gelados ou a clássica Margarita.", teor:"38%", origem:"México"},
+            {nome:"Velho Barreiro 910ml", preco:8.61, imagem:"bebidas imagens/velho_barreiro.jpg", cat:"Cachaça", desc:"Uma das cachaças mais apreciadas do Brasil. Sabor marcante obtido através de destilação de cana fresca.", teor:"39%", origem:"Brasil"},
+            {nome:"White Horse 1L", preco:47.09, imagem:"bebidas imagens/white_horse_1l.jpg", cat:"Whisky", desc:"Whisky do cavalo branco. Blend equilibrado com o malte Lagavulin em seu coração.", teor:"40%", origem:"Escócia"},
+            {nome:"Ypioca Prata 965ml", preco:10.59, imagem:"bebidas imagens/ypioca.jpg", cat:"Cachaça", desc:"Cachaça prata brasileira, ideal para preparo de caipirinha. Tradição cearense em cada gole.", teor:"38%", origem:"Brasil"}
+        ]; 
+        
+        let cart = {}; 
+        let currentFilter = 'todos';
+        let searchQuery = '';
+
+        const brFormatter = new Intl.NumberFormat('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+
+        function normalizeText(text) {
+            return (text || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase();
+        }
+
+        function extractVolume(name) {
+            const match = name.match(/(\d+\s?(?:ml|l))/i);
+            return match ? match[1].toUpperCase() : "";
+        }
+
+        function render() {
+            const grid = document.getElementById("productGrid");
+            grid.innerHTML = "";
+            
+            const sortedData = CATALOG_DATA
+                .map((item, index) => ({ ...item, index }))
+                .sort((a, b) => a.nome.localeCompare(b.nome));
+            let hasItems = false;
+            const normalizedSearch = normalizeText(searchQuery);
+
+            sortedData.forEach((item) => { 
+                const matchesFilter = currentFilter === 'todos' || item.cat === currentFilter;
+                const matchesSearch = normalizeText(item.nome).includes(normalizedSearch);
+
+                if (matchesFilter && matchesSearch) {
+                    hasItems = true;
+                    const volume = extractVolume(item.nome);
+                    
+                    grid.innerHTML += ` 
+                    <div class="product-card"> 
+                        <div class="img-container">
+                            <img src="${item.imagem}" alt="${item.nome}" onerror="this.onerror=null; this.src='baroes_logo.png';" loading="lazy"> 
+                        </div>
+                        <div class="product-name">${item.nome}</div> 
+                        <div class="product-meta">
+                            <span class="meta-chip">${item.cat}</span>
+                            ${volume ? `<span class="meta-chip">${volume}</span>` : ""}
+                        </div>
+                        <div class="product-desc">${item.desc || "Bebida selecionada para revenda com excelente giro no atacado."}</div>
+                        <div class="price-tag">
+                            <span class="price-label">Valor de Atacado</span>
+                            <span class="price-value">${brFormatter.format(item.preco)}</span>
+                        </div>
+                        
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="adjustQty(${item.index}, -1)" aria-label="Diminuir quantidade de ${item.nome}"><i class="fas fa-minus"></i></button>
+                            <input type="text" class="qty-val" id="qtyInput-${item.index}" value="1" readonly>
+                            <button class="qty-btn" onclick="adjustQty(${item.index}, 1)" aria-label="Aumentar quantidade de ${item.nome}"><i class="fas fa-plus"></i></button>
+                        </div>
+
+                        <button class="add-to-cart-btn" onclick="add(${item.index})">
+                            <i class="fas fa-plus-circle"></i> Adicionar
+                        </button> 
+                    </div> 
+                    `; 
+                }
+            });
+
+            if (!hasItems) {
+                grid.innerHTML = `
+                <div style="grid-column: 1/-1; text-align: center; padding: 50px 20px;">
+                    <i class="fas fa-search" style="font-size: 3rem; color: var(--glass-border); margin-bottom: 20px;"></i>
+                    <p style="color: var(--text-dim); font-size: 1.1rem;">Nenhum produto encontrado para sua busca.</p>
+                    <button class="filter-btn" onclick="clearSearch()" style="margin-top: 15px; display: inline-block;">Limpar Busca</button>
+                </div>
+                `;
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById("searchBox").value = "";
+            searchQuery = "";
+            render();
+        }
+
+        function adjustQty(index, delta) {
+            const input = document.getElementById(`qtyInput-${index}`);
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById("searchBox").value;
+            render();
+        }
+
+        function applyFilter(cat, btn) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.toggle('active', b === btn || (cat === 'todos' && b.innerText === 'Todos'));
+            });
+            
+            if (btn) {
+                btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+            
+            render();
+        }
+        
+        function add(index) { 
+            const item = CATALOG_DATA[index];
+            const qty = parseInt(document.getElementById(`qtyInput-${index}`).value);
+            
+            if (cart[item.nome]) {
+                cart[item.nome].qtd += qty;
+            } else {
+                cart[item.nome] = { ...item, qtd: qty };
+            }
+
+            document.getElementById(`qtyInput-${index}`).value = 1;
+            updateCartSummary();
+            showConfirmToast(`${qty}x ${item.nome} Adicionado`);
+        } 
+
+        function updateCartSummary() {
+            const items = Object.values(cart);
+            const totalQty = items.reduce((sum, i) => sum + i.qtd, 0);
+            const totalCash = items.reduce((sum, i) => sum + (i.preco * i.qtd), 0);
+            
+            document.getElementById("itemsCount").innerText = `${totalQty} ${totalQty === 1 ? 'ITEM' : 'ITENS'}`;
+            document.getElementById("totalValue").innerText = brFormatter.format(totalCash);
+            
+            const bar = document.getElementById("cartBar");
+            if (totalQty > 0) {
+                bar.classList.add("visible");
+            } else {
+                bar.classList.remove("visible");
+            }
+        }
+
+        function showConfirmToast(text) {
+            const t = document.getElementById("toast");
+            t.innerHTML = `<i class="fas fa-check-circle"></i> ${text}`;
+            t.classList.add("active");
+            
+            if (window.navigator && window.navigator.vibrate) {
+                window.navigator.vibrate(50);
+            }
+
+            setTimeout(() => {
+                t.classList.remove("active");
+            }, 2500);
+        }
+        
+        function finalizarPedido() { 
+            const items = Object.values(cart);
+            if (items.length === 0) return; 
+
+            let msg = "*💼 NOVO PEDIDO - BARÕES BEBIDAS*\n"; 
+            msg += "==============================\n";
+
+            let grandTotal = 0; 
+            items.forEach(item => {
+                const sub = item.preco * item.qtd;
+                grandTotal += sub;
+                msg += `*${item.qtd}x* ${item.nome}\n`;
+                msg += `└ Un: ${brFormatter.format(item.preco)} | *Sub: ${brFormatter.format(sub)}*\n\n`;
+            });
+
+            msg += "==============================\n";
+            msg += `*VALOR TOTAL: ${brFormatter.format(grandTotal)}*\n`; 
+            msg += "==============================\n";
+
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`); 
+        } 
+
+        // Início
+        render();
+    </script> 
+</body> 
+</html>
